@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>React Greeting Component</title>
+  <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+  <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  
+  <style>
+    body { font-family: sans-serif; padding: 20px; }
+    .welcome-card { 
+      border: 1px solid #ccc; 
+      padding: 10px; 
+      margin-bottom: 8px; 
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body>
+
+  <div id="root"></div>
+
+  <script type="text/babel">
+    
+    // 1. The Welcome Component
+    const Welcome = ({ name }) => {
+      return (
+        <div className="welcome-card">
+          <h1>Welcome, {name}! 🎓</h1>
+        </div>
+      );
+    };
+
+    // 2. The App Component (for dynamic rendering)
+    const App = () => {
+      const studentNames = ["Deepak", "Alice", "Carlos"];
+
+      return (
+        <React.Fragment>
+          <h2>Student Dashboard Greetings</h2>
+          
+          {/* Rendering the component statically with a prop */}
+          <Welcome name="Sarah" />
+          
+          {/* Rendering dynamically by mapping over an array */}
+          {studentNames.map((name, index) => (
+            <Welcome 
+              key={index} 
+              name={name} 
+            />
+          ))}
+          
+        </React.Fragment>
+      );
+    };
+
+    // 3. Render the App component into the 'root' element
+    ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    
+  </script>
+
+</body>
+</html>
